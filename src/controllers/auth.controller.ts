@@ -1,9 +1,9 @@
 import { upsertStreamUser } from "../lib/stream.js";
 import User from "../models/User.model.js";
 import jwt from "jsonwebtoken";
-import { Request,Response } from "express";
+import { Request, Response } from "express";
 
-export async function signup(req:Request, res:Response) {
+export async function signup(req: Request, res: Response) {
   const { email, password, fullName } = req.body;
 
   try {
@@ -68,7 +68,7 @@ export async function signup(req:Request, res:Response) {
   }
 }
 
-export async function login(req:Request, res:Response) {
+export async function login(req: Request, res: Response) {
   try {
     const { email, password } = req.body;
 
@@ -97,18 +97,23 @@ export async function login(req:Request, res:Response) {
     });
 
     res.status(200).json({ success: true, user });
-  } catch (error:any) {
+  } catch (error: any) {
     console.log("Error in login controller", error.message);
     res.status(500).json({ message: "Internal Server Error" });
   }
 }
 
-export function logout(req:Request, res:Response) {
-  res.clearCookie("jwt");
+export function logout(req: Request, res: Response) {
+  res.clearCookie("jwt", {
+    httpOnly: true,
+    sameSite: "none",
+    secure: process.env.NODE_ENV === "production",
+  });
   res.status(200).json({ success: true, message: "Logout successful" });
 }
 
-export async function onboard(req:any, res:Response) {
+
+export async function onboard(req: any, res: Response) {
   try {
     const userId = req.user._id;
 
@@ -145,7 +150,7 @@ export async function onboard(req:any, res:Response) {
         image: updatedUser.profilePic || "",
       });
       console.log(`Stream user updated after onboarding for ${updatedUser.fullName}`);
-    } catch (streamError:any) {
+    } catch (streamError: any) {
       console.log("Error updating Stream user during onboarding:", streamError.message);
     }
 
