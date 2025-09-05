@@ -10,7 +10,7 @@ authRouter.post('/logout',logout);
 
 authRouter.post("/onboarding", protectRoute, onboard);
 
-authRouter.get("/me", protectRoute, (req:any, res) => {
+authRouter.get("/me", protectRoute, (req:any, res:any) => {
   try {
     res.status(200).json({ success: true, user: req.user });
   } catch (error) {

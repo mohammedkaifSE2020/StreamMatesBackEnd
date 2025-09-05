@@ -28,7 +28,7 @@ app.use('/api/auth',authRouter)
 
 //app.use('/api/auth',)
 
-app.get('/',(req,res)=>{
+app.get('/',(req:any,res:any)=>{
     res.json({
         message:"All is well"
     })
