@@ -2,15 +2,16 @@ import express from "express";
 import cors from "cors"
 import "dotenv/config"
 import cookieParser from "cookie-parser";
-import path from "path";
 import { connectDB } from "./lib/db.js";
 import userRouter from "./routes/user.route.js";
 import authRouter from "./routes/auth.route.js";
 import chatRouter from "./routes/chat.route.js";
+import postRouter from "./routes/post.route.js";
 
 const app = express();
 const PORT = process.env.PORT || 3000;
-const frontendURL = process.env.FRONTEND_URL || "http://localhost:5173"
+const frontendURL = process.env.NODE_ENV === "production" ? process.env.FRONTEND_URL : "http://localhost:5173"
+//const frontendURL = "http://localhost:5173"
 
 app.use(cors(
     {
@@ -23,10 +24,8 @@ app.use(cookieParser())
 
 app.use('/api/user',userRouter);
 app.use('/api/chat',chatRouter);
-app.use('/api/auth',authRouter)
-
-
-//app.use('/api/auth',)
+app.use('/api/auth',authRouter);
+app.use('/api/post',postRouter);
 
 app.get('/',(req:any,res:any)=>{
     res.json({
@@ -34,7 +33,7 @@ app.get('/',(req:any,res:any)=>{
     })
 })
 
-const port = process.env.PORT || 3000;
+const port = PORT || 3000;
 
 app.listen(port,() => {
     console.log(`Server is running at port http://localhost:3000`)
